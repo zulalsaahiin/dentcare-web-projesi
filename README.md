@@ -20,7 +20,7 @@ Kocaeli Üniversitesi TBL303 Web Tasarımı dersi için DentCare Bootstrap 5 şa
 
 Yönetim paneli `admin.html` adresindedir. Panel örnek kayıtları yalnızca kullanılan tarayıcıda tutar; ziyaretçi sayfalarını otomatik değiştirmez. Duyuru eklerinde PDF, Word ve resim seçimi gösterilir; dosya içeriği sunucuya yüklenmez. JSON dışa aktarma özelliği vardır.
 
-Randevu, iletişim ve abonelik formları ders projesi demosudur. Gerçek randevu, e-posta gönderimi veya abonelik oluşturmaz. Hekim adları, hasta yorumları, ücretler ve istatistikler örnektir. Sosyal medya bağlantıları platformların genel sayfalarına gider.
+Randevu, iletişim ve abonelik formları ders projesi demosudur. Gerçek randevu, e-posta gönderimi veya abonelik oluşturmaz. Hekim adları, hasta yorumları, ücretler ve istatistikler örnektir. Sosyal medya bağlantıları, proje sahibi tarafından belirlenen caredent kullanıcı adına göre Instagram, Facebook, X ve LinkedIn için düzenlenmiştir. Bu çalışma sosyal medya hesabı oluşturmaz ve hesap sahipliğini doğrulamaz.
 
 ## Yayın
 

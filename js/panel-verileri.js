@@ -33,7 +33,7 @@
         },
         iletisim: {
             label: "İletişim Bilgileri", singular: "İletişim Kaydı", description: "Adres, telefon, e-posta, harita ve sosyal medya bilgilerini düzenleyin.",
-            fields: [field("baslik", "Klinik Adı"), field("adres", "Açık Adres", "textarea"), field("telefon", "Telefon", "tel"), field("eposta", "E-posta", "email"), field("enlem", "Harita Enlemi", "number", true, { min: -90, max: 90, step: "any" }), field("boylam", "Harita Boylamı", "number", true, { min: -180, max: 180, step: "any" }), field("saatler", "Çalışma Saatleri", "textarea"), field("instagram", "Instagram Adresi", "url", false), field("facebook", "Facebook Adresi", "url", false), status]
+            fields: [field("baslik", "Klinik Adı"), field("adres", "Açık Adres", "textarea"), field("telefon", "Telefon", "tel"), field("eposta", "E-posta", "email"), field("enlem", "Harita Enlemi", "number", true, { min: -90, max: 90, step: "any" }), field("boylam", "Harita Boylamı", "number", true, { min: -180, max: 180, step: "any" }), field("saatler", "Çalışma Saatleri", "textarea"), field("instagram", "Instagram Adresi", "url", false), field("facebook", "Facebook Adresi", "url", false), field("x", "X Adresi", "url", false), field("linkedin", "LinkedIn Adresi", "url", false), status]
         },
         istatistikler: {
             label: "İstatistikler", singular: "İstatistik", description: "Grafiklerde kullanılabilecek örnek veri başlıklarını ve sayısal değerleri düzenleyin.",
@@ -79,7 +79,7 @@
                 ready("p2", { baslik: "Misyonumuz", sayfa: "misyon-vizyon.html", icerik: "Ağız ve diş sağlığı alanında hasta ihtiyaçlarını önemseyen, anlaşılır bilgilendirmeye ve özenli hizmete dayanan bir yaklaşım sunmak." }),
                 ready("p3", { baslik: "Vizyonumuz", sayfa: "misyon-vizyon.html", icerik: "Hasta memnuniyetini, erişilebilirliği ve sürekli gelişimi temel alan bir diş sağlığı kliniği olmak." })
             ],
-            iletisim: [ready("i1", { baslik: "DentCare Ağız ve Diş Sağlığı Polikliniği", adres: "Harbiye Mahallesi, Bostan Sokak, Nişantaşı, Şişli / İstanbul", telefon: "+90 (212) 000 00 00", eposta: "info@dentcare-ornek.com", enlem: 41.0499568, boylam: 28.9929205, saatler: "Hafta içi: 08.00–21.00\nCumartesi: 08.00–19.00\nPazar: Kapalı", instagram: "https://www.instagram.com/", facebook: "https://www.facebook.com/" })],
+            iletisim: [ready("i1", { baslik: "DentCare Ağız ve Diş Sağlığı Polikliniği", adres: "Harbiye Mahallesi, Bostan Sokak, Nişantaşı, Şişli / İstanbul", telefon: "+90 (212) 000 00 00", eposta: "info@dentcare-ornek.com", enlem: 41.0499568, boylam: 28.9929205, saatler: "Hafta içi: 08.00–21.00\nCumartesi: 08.00–19.00\nPazar: Kapalı", instagram: "https://www.instagram.com/caredent/", facebook: "https://www.facebook.com/caredent/", x: "https://x.com/caredent", linkedin: "https://www.linkedin.com/company/caredent/" })],
             istatistikler: [
                 ...[["Haziran",42],["Temmuz",55],["Ağustos",48],["Eylül",64],["Ekim",72],["Kasım",49]].map(([baslik,deger],i) => ready("a"+i,{baslik,deger,grup:"aylik",donem:"2026"})),
                 ...[["Genel Diş Muayenesi",100],["Ortodonti",85],["Diş Beyazlatma",60],["Diş İmplantları",50],["Çocuk Diş Hekimliği",35]].map(([baslik,deger],i) => ready("g"+i,{baslik,deger,grup:"hizmet",donem:"Haziran–Kasım 2026"}))
@@ -145,6 +145,13 @@
                     checked[section] = parsed.records[section].map(item => {
                         if (typeof item.id !== "string" || ids.has(item.id)) throw new Error("Kayıt numarası geçersiz.");
                         ids.add(item.id);
+                        // Upgrade only the original demo's generic social links, preserving custom records.
+                        if (section === "iletisim" && item.id === "i1") {
+                            item = {...item};
+                            for (const [key, generic] of Object.entries({instagram:"https://www.instagram.com/", facebook:"https://www.facebook.com/", x:"https://x.com/", linkedin:"https://www.linkedin.com/"})) {
+                                if (!item[key] || item[key] === generic) item[key] = records.iletisim[0][key];
+                            }
+                        }
                         return { id: item.id, ...normalise(section,item) };
                     });
                 }
